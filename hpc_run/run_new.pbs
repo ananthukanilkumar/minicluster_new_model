@@ -1,0 +1,18 @@
+#!/bin/bash
+
+#PBS -N mc_tidal
+#PBS -q physics
+#PBS -l select=1:ncpus=1:mem=4GB
+#PBS -l walltime=04:00:00
+#PBS -M aani0116@uni.sydney.edu.au
+#PBS -m ae
+
+cd $PBS_O_WORKDIR
+
+export CONDA_PKGS_DIRS=~/.conda/pkgs
+source /usr/physics/python/Anaconda3-2022.10/etc/profile.d/conda.sh
+module load gsl-2.7
+conda activate minicluster
+
+mkdir -p out
+python3 -W ignore minicluster_multiple_new.py $PBS_ARRAY_INDEX

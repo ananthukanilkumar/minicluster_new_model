@@ -11,7 +11,6 @@ from reverse_orbit import reverse_orbit
 from mc_declare import *
 pot_mw = agama.Potential('/suphys/aani0116/minicluster/minicluster_tidal/Agama/data/McMillan17.ini')
 sys.path.append('/suphys/aani0116/Work/minicluster_tidal/stellar')
-from N_calculator import N_encounter 
 from N_calculator import stellar_rho_total
 from scipy.integrate import quad
 from hmf import get_mass
@@ -21,7 +20,7 @@ from generate_particles import *
 from radius_and_energy import *
 from sklearn.decomposition import PCA
 import corner
-from mc_xv import generate_xv_at,generate_xv
+from mc_xv import generate_xv_at
 
 kappa=3.54
 beta=3.47

@@ -14,4 +14,4 @@ source /usr/physics/python/Anaconda3-2022.10/etc/profile.d/conda.sh
 module load gsl-2.7
 conda activate minicluster
 
-python3 minicluster_multiple.py
+python3 -W ignore minicluster_multiple_new.py
