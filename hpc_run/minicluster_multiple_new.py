@@ -24,10 +24,10 @@ from radius_and_energy import binding_energy, total_energy
 from N_calculator import *
 
 N_mc=100
-mc_mass0=1e-13 #change nameeeee
+mc_mass0=1e-6 #change nameeeee
 Nbody_total=1e3
 MC_concentration=100
-
+print('N_mc',N_mc,'mc_mass0',mc_mass0,'Nbody_total',Nbody_total)
 kappa=3.54
 beta=3.47
 s_pos=[8.0,0.01,0.01]
@@ -64,7 +64,8 @@ def get_xv(pos):
     vel=v * vel_unit
     return np.hstack((pos, vel[0]))
 
-SD_1,SD_2,SD_3,minicluster_mass,minicluster_radius,minicluster_start_pos,mcp_xv_all=[],[],[],[],[],[],[]
+SD_1,SD_2,SD_3,minicluster_mass,minicluster_radius,minicluster_start_pos,mcp_xv_all,minicluster_final_mass,minicluster_final_radius=[],[],[],[],[],[],[],[],[]
+SD_hist_all, SD_t_all = [], []
 for i in range(N_mc):
     dead_flag=0
     print(i)
@@ -181,19 +182,29 @@ for i in range(N_mc):
         SD_1.append(0)
         SD_2.append(0)
         SD_3.append(0)
+    SD_hist_all.append(np.array(SD).reshape(-1, 3))   # (n_steps, 3)
+    SD_t_all.append(np.array(SD_t))   
     
         
     
     
 
     print(i,'done','SD',SD_1[-1],SD_2[-1],SD_3[-1],'pnum',len(mcp_xv))
-    
+    minicluster_final_mass.append(mc_mass)  
+    minicluster_final_radius.append(mc_rvir)  
 i+=1
     
-np.savez('mc1e-13hpc.npz',
+#np.savez('mc1e-6_new_velocity.npz',
+#np.savez(f'NMC1000/mc1e{round(np.log10(mc_mass0))}.npz',
+np.savez('mc1e-6_zero_velocity.npz',
          SD_1=np.array(SD_1), SD_2=np.array(SD_2), SD_3=np.array(SD_3),
          minicluster_mass=np.array(minicluster_mass),
          minicluster_radius=np.array(minicluster_radius),
          minicluster_start_pos=np.array(minicluster_start_pos),
-         mcp_xv=np.array(mcp_xv_all, dtype=object))
+         mcp_xv=np.array(mcp_xv_all, dtype=object),
+         minicluster_final_mass=np.array(minicluster_final_mass),
+         minicluster_final_radius=np.array(minicluster_final_radius),
+         SD_hist=np.array(SD_hist_all, dtype=object),
+         SD_t=np.array(SD_t_all, dtype=object)
+)
          

@@ -5,7 +5,6 @@ class Minicluster:
         self.mass          = mass
         self.delta         = delta
         self.concentration = concentration
-
         self.density = self._density()
         self.radius  = self._radius()
         self.radius_char = self.radius_char()
@@ -28,7 +27,7 @@ class Minicluster:
     
     def mass_within_radius(self, r):
         c = self.concentration
-        r_char = self.radius_char 
+        r_char = self.radius_char()
         r_vir=self.radius
         cx=r/r_char
         return 4*np.pi*self.density_char*(r_vir/c)**3 * (np.log(1 + cx) - cx / (1 + cx)) 
