@@ -178,7 +178,7 @@ for i in range(5):
     t_array=np.linspace(0,simulation_time,1000)
     orbit_array=orb(t_array)
 
-    np.savez(f"sigma_data/mc{i}_{flag}.npy",
+    np.savez(f"data/sigma/mc{i}_{flag}.npy",
             mcp_xv=mcp_xv,
             mcp_mass=mcp_mass,
             mc_mass=mc.mass,

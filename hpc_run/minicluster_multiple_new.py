@@ -194,9 +194,9 @@ for i in range(N_mc):
     minicluster_final_radius.append(mc_rvir)  
 i+=1
     
-#np.savez('mc1e-6_new_velocity.npz',
-#np.savez(f'NMC1000/mc1e{round(np.log10(mc_mass0))}.npz',
-np.savez('mc1e-6_zero_velocity.npz',
+#np.savez('../data/hpc/mc1e-6_new_velocity.npz',
+#np.savez(f'../data/hpc/NMC1000/mc1e{round(np.log10(mc_mass0))}.npz',
+np.savez('../data/hpc/mc1e-6_zero_velocity.npz',
          SD_1=np.array(SD_1), SD_2=np.array(SD_2), SD_3=np.array(SD_3),
          minicluster_mass=np.array(minicluster_mass),
          minicluster_radius=np.array(minicluster_radius),

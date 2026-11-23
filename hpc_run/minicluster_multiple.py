@@ -214,7 +214,7 @@ for i in range(200):
     
 i+=1
 
-np.savez('minicluster_results200_p1e5.npz',
+np.savez('../data/hpc/minicluster_results200_p1e5.npz',
          SD_1=np.array(SD_1), SD_2=np.array(SD_2), SD_3=np.array(SD_3),
          minicluster_mass=np.array(minicluster_mass),
          minicluster_radius=np.array(minicluster_radius),
